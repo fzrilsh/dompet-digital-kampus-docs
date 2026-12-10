@@ -14,7 +14,7 @@
 > **Catatan Pembaruan v2.0 (10 Desember 2026)**
 > - Tech stack final memakai Express 5, TypeScript, dan Prisma 7.x (dikunci) di backend (Node 24 LTS), PostgreSQL 17 di Docker Compose, React, TypeScript, dan Vite di frontend, serta Vitest, Supertest, dan Testcontainers (`@testcontainers/postgresql`) untuk pengujian.
 > - Perbaikan hasil evaluasi: ERD memakai tipe data asli PostgreSQL; tabel `transactions` menyimpan `sender_balance_after` dan `receiver_balance_after` agar replay idempotency selalu konsisten; `LOWER(username)` unik dan constraint `CHECK` ditulis lewat raw SQL di Prisma migration; nilai `BigInt` dikonversi dengan `Number(...)` sebelum dikirim sebagai JSON; error `P2002`/`23505` serta retry deadlock (`P2034` / PG `40P01`) ditangani di luar `$transaction`.
-> - Struktur folder lokal memakai dua repo terpisah: `/Volumes/StorageTeamGroup/Projects/binus-wallet` tanpa remote untuk dokumen internal seperti file ini, dan subfolder `project/` yang terhubung ke repo publik `fzrilsh/binus-wallet`. Pelacakan tugas dipindah penuh ke GitHub Milestones dan GitHub Projects.
+> - Struktur folder lokal memakai dua repo terpisah: `/Volumes/StorageTeamGroup/Projects/binus-wallet` terhubung ke `https://github.com/fzrilsh/binus-wallet-docs` (publik baca, hak tulis hanya untuk `@fzrilsh` dan `@kevinvalentinoyi`), dan subfolder `project/` yang terhubung ke repo kode utama `https://github.com/fzrilsh/binus-wallet`. Pelacakan tugas dipindah penuh ke GitHub Milestones dan GitHub Projects.
 
 ---
 
@@ -50,7 +50,7 @@
 
 ## 0. Cara pakai dokumen ini
 
-- Dokumen ini menjadi acuan rencana internal tim dan disimpan di repo lokal perencanaan (`docs/RENCANA.md` pada folder root, tidak di-push ke repo publik `project/`).
+- Dokumen ini menjadi acuan rencana tim dan tersinkron ke repo dokumen `https://github.com/fzrilsh/binus-wallet-docs` (`docs/RENCANA.md` di folder root, dapat dibaca siapa pun dan diedit oleh `@fzrilsh` serta `@kevinvalentinoyi`, tidak masuk ke repo kode `project/`).
 - Pelacakan seluruh task, PIC, tanggal rencana, realisasi waktu, dan milestone dikelola di GitHub Issues, Milestones, dan [GitHub Projects Board](https://github.com/users/fzrilsh/projects/8) agar dapat dibuka langsung oleh tim maupun penilai tanpa file spreadsheet terpisah.
 - Penjelasan istilah teknis ada di [Glosarium](#244-glosarium).
 
@@ -106,7 +106,7 @@ Di luar scope (dicatat di dokumen sebagai keterbatasan):
 | K1 | Deadline dan target tim | Deadline resmi ITDEV 17 Des 2026; target internal tim selesai 14 Des 2026 (ujian lab 15-16 Des). | Terkunci |
 | K2 | Nama proyek dan repo | Binus Wallet, repo `fzrilsh/binus-wallet` (Public), DB `binus_wallet`. | Terkunci |
 | K3 | Tech stack | Backend Express, TypeScript, dan Prisma; DB PostgreSQL 17 (Docker Compose, bukan Supabase); Frontend React, TypeScript, dan Vite; validasi Zod; testing Vitest, Supertest, dan Testcontainers. | Terkunci |
-| K4 | Arsitektur repo | Monorepo sederhana (`backend/`, `frontend/`, `docs/`, `scripts/` di `project/`). Folder root lokal adalah repo tanpa remote untuk dokumen internal. | Terkunci |
+| K4 | Arsitektur repo | Monorepo sederhana (`backend/`, `frontend/`, `docs/`, `scripts/` di `project/`). Folder root lokal terhubung ke `fzrilsh/binus-wallet-docs` khusus dokumen tim. | Terkunci |
 | K5 | Batas nominal | Transfer Rp1 sampai Rp5.000.000; top up Rp1.000 sampai Rp10.000.000 (integer rupiah). | Terkunci |
 | K6 | Penerima transfer | Pencarian/autocomplete dari daftar user aktif role `USER` (kecuali diri sendiri) lewat `E4`. | Terkunci |
 | K7 | Dompet admin | Admin tidak memiliki wallet dan tidak bisa transfer; admin hanya top up dan memantau transaksi. | Terkunci |
@@ -604,11 +604,12 @@ Test bercetak tebal adalah bukti utama kasus khusus. Hasil eksekusi `npm test` (
 ### 12.1 Struktur 2-Repo Lokal
 
 ```text
-/Volumes/StorageTeamGroup/Projects/binus-wallet/   <- Repo Lokal Internal (tanpa remote)
+/Volumes/StorageTeamGroup/Projects/binus-wallet/   <- Repo Dokumen (fzrilsh/binus-wallet-docs)
 ├─ .gitignore                                      <- Mengabaikan project/ sepenuhnya
+├─ README.md                                       <- Ringkasan & tautan ke repo kode + board
 ├─ docs/
-│  └─ RENCANA.md                                   <- Dokumen perencanaan internal ini (v2.0)
-└─ project/                                        <- Repo GitHub Publik (fzrilsh/binus-wallet)
+│  └─ RENCANA.md                                   <- Dokumen perencanaan tim ini (v2.0)
+└─ project/                                        <- Repo Kode Utama (fzrilsh/binus-wallet)
 ```
 
 ### 12.2 Struktur Monorepo di dalam `project/` (`fzrilsh/binus-wallet`)
