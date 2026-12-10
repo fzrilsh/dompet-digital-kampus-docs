@@ -1,6 +1,6 @@
 # Dompet Digital Kampus: Dokumen Perencanaan
 
-Repository ini menyimpan dokumen perencanaan internal tim untuk proyek **Dompet Digital Kampus** (seleksi ITDEV Binus University), terpisah dari repository kode aplikasi utama. Seluruh isi dapat dibaca secara publik, sedangkan akses ubah hanya diberikan kepada Fazril (`@fzrilsh`) dan Kevin (`@kevinvalentinoyi`).
+Repository ini menyimpan dokumen perencanaan internal tim untuk proyek **Dompet Digital Kampus** (seleksi IT Division BINUS University), terpisah dari repository kode aplikasi utama. Seluruh isi dapat dibaca secara publik, sedangkan akses ubah hanya diberikan kepada Fazril (`@fzrilsh`) dan Kevin (`@kevinvalentinoyi`).
 
 ## Tautan
 

@@ -1,4 +1,4 @@
-# Rencana End-to-End Project ITDEV Binus University
+# Rencana End-to-End Project IT Division BINUS University
 ## Tema B: Dompet Digital Kampus (skenario klik dua kali)
 
 | | |
@@ -9,7 +9,7 @@
 | **Repository publik** | https://github.com/fzrilsh/dompet-digital-kampus |
 | **Board Rencana Kerja (Public)** | https://github.com/users/fzrilsh/projects/8 |
 | **Target selesai tim** | Senin, 14 Desember 2026 (15-16 Des fokus ujian lab) |
-| **Deadline resmi ITDEV** | Kamis, 17 Desember 2026 (15-17 Des dipakai sebagai cadangan waktu) |
+| **Deadline resmi IT Division** | Kamis, 17 Desember 2026 (15-17 Des dipakai sebagai cadangan waktu) |
 
 > **Catatan Pembaruan v2.0 (10 Desember 2026)**
 > - Tech stack final memakai Express 5, TypeScript, dan Prisma 7.x (dikunci) di backend (Node 24 LTS), PostgreSQL 17 di Docker Compose, React, TypeScript, dan Vite di frontend, serta Vitest, Supertest, dan Testcontainers (`@testcontainers/postgresql`) untuk pengujian.
@@ -103,7 +103,7 @@ Di luar scope (dicatat di dokumen sebagai keterbatasan):
 
 | # | Topik | Keputusan | Status |
 |---|---|---|---|
-| K1 | Deadline dan target tim | Deadline resmi ITDEV 17 Des 2026; target internal tim selesai 14 Des 2026 (ujian lab 15-16 Des). | Terkunci |
+| K1 | Deadline dan target tim | Deadline resmi IT Division 17 Des 2026; target internal tim selesai 14 Des 2026 (ujian lab 15-16 Des). | Terkunci |
 | K2 | Nama proyek dan repo | Dompet Digital Kampus, repo `fzrilsh/dompet-digital-kampus` (Public), DB `dompet_digital_kampus`. | Terkunci |
 | K3 | Tech stack | Backend Express, TypeScript, dan Prisma; DB PostgreSQL 17 (Docker Compose, bukan Supabase); Frontend React, TypeScript, dan Vite; validasi Zod; testing Vitest, Supertest, dan Testcontainers. | Terkunci |
 | K4 | Arsitektur repo | Monorepo sederhana (`backend/`, `frontend/`, `docs/`, `scripts/` di `project/`). Folder root lokal terhubung ke `fzrilsh/dompet-digital-kampus-docs` khusus dokumen tim. | Terkunci |
@@ -785,7 +785,7 @@ Daftar tugas tidak lagi diduplikasi sebagai tabel statis di dokumen ini. Seluruh
 
 ## 16. Timeline dan jalur kritis (10-17 Desember 2026)
 
-> Target selesai utama adalah Senin, 14 Desember 2026 (15-16 Des ujian lab; 17 Desember 2026 batas akhir resmi ITDEV).
+> Target selesai utama adalah Senin, 14 Desember 2026 (15-16 Des ujian lab; 17 Desember 2026 batas akhir resmi IT Division).
 
 | Tanggal | Milestone | Fokus utama |
 |---|---|---|
