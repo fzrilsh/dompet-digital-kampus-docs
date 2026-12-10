@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | **Status dokumen** | v2.0 (10 Desember 2026), stack, ERD, aturan repo, dan jadwal sprint sudah dikunci |
-| **Tim (5 orang)** | Fazril (P1 / `@fzrilsh`), Ufai (P2), Kevin (P3 / `@kevinvalentinoyi`), Nathan (P4), Theo (P5 / `@sponjb0b`). Lihat [Bagian 14](#14-pembagian-peran) |
+| **Tim (5 orang)** | Fazril (P1 / `@fzrilsh`), Ufai (P2 / `@Ufaii01`), Kevin (P3 / `@kevinvalentinoyi`), Nathan (P4 / `@thanthun`), Theo (P5 / `@sponjb0b`). Lihat [Bagian 14](#14-pembagian-peran) |
 | **Nama aplikasi** | Binus Wallet (repo `binus-wallet`, database `binus_wallet`) |
 | **Repository publik** | https://github.com/fzrilsh/binus-wallet |
 | **Board Rencana Kerja (Public)** | https://github.com/users/fzrilsh/projects/8 |
@@ -12,8 +12,8 @@
 | **Deadline resmi ITDEV** | Kamis, 17 Desember 2026 (15-17 Des dipakai sebagai cadangan waktu) |
 
 > **Catatan Pembaruan v2.0 (10 Desember 2026)**
-> - Tech stack final memakai Express, TypeScript, dan Prisma di backend (Node 24 LTS), PostgreSQL 17 di Docker Compose, React, TypeScript, dan Vite di frontend, serta Vitest, Supertest, dan Testcontainers (`@testcontainers/postgresql`) untuk pengujian.
-> - Perbaikan hasil evaluasi: ERD memakai tipe data asli PostgreSQL; tabel `transactions` menyimpan `sender_balance_after` dan `receiver_balance_after` agar replay idempotency selalu konsisten; `LOWER(username)` unik dan constraint `CHECK` ditulis lewat raw SQL di Prisma migration; nilai `BigInt` dikonversi dengan `Number(...)` sebelum dikirim sebagai JSON; error `P2002`/`23505` serta retry deadlock `40P01` ditangani di luar `$transaction`.
+> - Tech stack final memakai Express 5, TypeScript, dan Prisma 7.x (dikunci) di backend (Node 24 LTS), PostgreSQL 17 di Docker Compose, React, TypeScript, dan Vite di frontend, serta Vitest, Supertest, dan Testcontainers (`@testcontainers/postgresql`) untuk pengujian.
+> - Perbaikan hasil evaluasi: ERD memakai tipe data asli PostgreSQL; tabel `transactions` menyimpan `sender_balance_after` dan `receiver_balance_after` agar replay idempotency selalu konsisten; `LOWER(username)` unik dan constraint `CHECK` ditulis lewat raw SQL di Prisma migration; nilai `BigInt` dikonversi dengan `Number(...)` sebelum dikirim sebagai JSON; error `P2002`/`23505` serta retry deadlock (`P2034` / PG `40P01`) ditangani di luar `$transaction`.
 > - Struktur folder lokal memakai dua repo terpisah: `/Volumes/StorageTeamGroup/Projects/binus-wallet` tanpa remote untuk dokumen internal seperti file ini, dan subfolder `project/` yang terhubung ke repo publik `fzrilsh/binus-wallet`. Pelacakan tugas dipindah penuh ke GitHub Milestones dan GitHub Projects.
 
 ---
@@ -111,7 +111,7 @@ Di luar scope (dicatat di dokumen sebagai keterbatasan):
 | K6 | Penerima transfer | Pencarian/autocomplete dari daftar user aktif role `USER` (kecuali diri sendiri) lewat `E4`. | Terkunci |
 | K7 | Dompet admin | Admin tidak memiliki wallet dan tidak bisa transfer; admin hanya top up dan memantau transaksi. | Terkunci |
 | K8 | Bahasa UI dan repo | UI dan dokumen arsitektur berbahasa Indonesia; kode, kode error API, branch, dan pesan commit berbahasa Inggris. | Terkunci |
-| Q1 | Username GitHub P2 (Ufai) dan P4 (Nathan) | Menunggu info username agar bisa di-invite ke repo dan dimasukkan ke `.github/CODEOWNERS`. | Terbuka |
+| Q1 | Username GitHub seluruh anggota | Seluruh 5 anggota sudah terkonfirmasi (`@fzrilsh`, `@Ufaii01`, `@kevinvalentinoyi`, `@thanthun`, `@sponjb0b`) dan di-invite ke repo. | Terkunci |
 | Q2 | UI library frontend | Tailwind CSS, shadcn/ui, atau Mantine, diputuskan oleh Nathan (P4) dan Theo (P5) saat `S-04`. | Terbuka |
 | Q3 | Target fitur bonus | Docker Compose penuh dan CI test menjadi target wajib; rate limiting, cache Redis untuk idempotency, dan deploy cloud opsional jika M0-M5 selesai tepat waktu. | Terkunci |
 | Q4 | Format pengumpulan dan NIM | Nama dan NIM lengkap lima anggota dicantumkan di `README.md` dan dokumen arsitektur PDF; satu pengumpulan per kelompok. | Terkunci |
@@ -159,8 +159,8 @@ Di luar scope (dicatat di dokumen sebagai keterbatasan):
 
 | Lapisan | Pilihan | Versi | Alasan |
 |---|---|---|---|
-| Runtime dan Backend | Node.js, Express, TypeScript | Node 24 LTS | Seluruh tim terbiasa dengan ekosistem JS/TS. TypeScript menjaga kecocokan tipe antara schema Zod, Prisma, dan DTO, sekaligus mempercepat sprint 4-5 hari. |
-| ORM dan Migration | Prisma ORM | 6.x | Menyediakan `schema.prisma` deklaratif dan file SQL migration yang dapat ditambah raw `CHECK` constraint maupun functional unique index PostgreSQL, serta mendukung interactive transaction (`$transaction`) dan raw query (`$queryRaw`/`$executeRaw`) untuk `SELECT ... FOR UPDATE`. |
+| Runtime dan Backend | Node.js, Express 5, TypeScript | Node 24 LTS, Express 5 | Seluruh tim terbiasa dengan ekosistem JS/TS. Express 5 otomatis meneruskan error dari route `async` ke error middleware, dan TypeScript menjaga kecocokan tipe antara schema Zod, Prisma, dan DTO. |
+| ORM dan Migration | Prisma ORM (dikunci versi 7.x) | 7.x | Menyediakan `schema.prisma` deklaratif dan file SQL migration yang dapat ditambah raw `CHECK` constraint maupun functional unique index PostgreSQL, serta mendukung `$transaction` dan raw query (`$queryRaw`/`$executeRaw`). Versi dikunci di 7.x agar tidak terkena perubahan API pada Prisma 8 RC. |
 | Validasi | Zod | 3.x / 4.x | Memvalidasi bentuk request sekaligus menurunkan tipe TypeScript, dan mudah dipetakan ke respons error ProblemDetails (RFC 9457). |
 | Database | PostgreSQL (Docker) | 17 | Transaksi keuangan butuh sifat ACID, constraint `CHECK (balance >= 0)`, unique constraint idempotency, dan row lock (`FOR UPDATE`). Container Docker lokal dipilih dibanding layanan cloud seperti Supabase agar penilai dapat menjalankan sistem dengan satu perintah tanpa internet atau kredensial eksternal. |
 | Frontend | React, TypeScript, Vite | React 18/19 | Terpisah dari backend, build statis cepat, dan TypeScript mencegah ketidakcocokan dengan kontrak API. |
@@ -441,7 +441,7 @@ Prefix `/api/auth/*` (publik dan akun login), `/api/me/*` (khusus `USER`), `/api
 ### 9.2 Algoritma `TransferService` (`BE-02`)
 
 > **Catatan Prisma + PostgreSQL:**
-> Di PostgreSQL, satu SQL error di dalam transaksi (misalnya unique violation `23505` atau deadlock `40P01`) langsung membatalkan transaksi aktif tersebut hingga di-rollback. Karena itu, penanganan error `P2002` / `23505` (untuk jalur replay) dan loop retry deadlock `40P01` diletakkan **di luar** `prisma.$transaction(...)`, dengan opsi `{ timeout: 15000, maxWait: 10000 }`.
+> Di PostgreSQL, satu SQL error di dalam transaksi (misalnya unique violation `23505` atau deadlock `40P01`) langsung membatalkan transaksi aktif tersebut hingga di-rollback. Karena itu, penanganan error `P2002` / `23505` (untuk jalur replay) dan loop retry deadlock (Prisma `P2034` maupun PG `40P01`) diletakkan **di luar** `prisma.$transaction(...)`, dengan opsi `{ timeout: 15000, maxWait: 10000 }` agar request kembar yang menunggu unique constraint tidak terpotong timeout bawaan 5 detik.
 
 ```text
 transfer(senderUserId, idempotencyKey, recipientUserId, amount, note):
@@ -482,7 +482,7 @@ transfer(senderUserId, idempotencyKey, recipientUserId, amount, note):
          Bandingkan (recipientWalletId, amount, note):
            * Sama  -> Return 200 OK + header Idempotent-Replayed: true (pakai senderBalanceAfter tersimpan)
            * Beda  -> Return 422 IDEMPOTENCY_KEY_REUSED
-     - Jika err = deadlock detected (PG 40P01) dan percobaan < 3:
+     - Jika err = deadlock detected (Prisma P2034 atau PG 40P01) dan percobaan < 3:
          Ulangi loop (transaksi sudah aman ter-rollback).
      - Error bisnis (InsufficientBalanceError) / unexpected error:
          Lempar ke Error Middleware -> ProblemDetails.
@@ -629,8 +629,8 @@ binus-wallet/ (project/)
 │  │  │  ├─ health.controller.ts
 │  │  │  ├─ me/              (wallet, recipients, transfers, transactions)
 │  │  │  └─ admin/           (users, topups, transactions)
-│  │  ├─ services/           (auth, wallet, userQuery, transfer, topup, transactionQuery)
-│  │  ├─ middlewares/        (authJwt, requireRole, validateZod, errorHandler -> ProblemDetails)
+│  │  ├─ services/           (auth.service.ts, wallet.service.ts, user-query.service.ts, transfer.service.ts, topup.service.ts, transaction-query.service.ts)
+│  │  ├─ middlewares/        (auth-jwt.middleware.ts, require-role.middleware.ts, validate-zod.middleware.ts, error-handler.middleware.ts)
 │  │  ├─ validators/         (Zod schemas)
 │  │  ├─ infrastructure/     (prisma.ts, jwt.ts, password.ts, faultInjector.ts)
 │  │  └─ docs/               (OpenAPI / Swagger setup)
@@ -695,9 +695,10 @@ NODE_ENV=development
 PORT=8080
 JWT_SECRET=ganti_dengan_string_acak_minimal_32_karakter
 JWT_EXPIRES_IN=2h
-CORS_ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
+CORS_ORIGIN=http://localhost:5173,http://localhost:3000
 
 # Startup
+MIGRATE_ON_STARTUP=true
 SEED_ON_STARTUP=true
 
 # Demo kasus khusus (wajib false di luar demo)
@@ -705,8 +706,11 @@ FAULT_INJECTION_ENABLED=false
 
 # Bonus (Opsional)
 REDIS_URL=redis://redis:6379
-RATE_LIMIT_WINDOW_MS=10000
-RATE_LIMIT_MAX_TRANSFER=5
+RATE_LIMIT_WINDOW_SECONDS=10
+RATE_LIMIT_TRANSFER_PER_WINDOW=5
+
+# Frontend (Vite)
+VITE_API_BASE_URL=/api
 ```
 
 `.env` tidak pernah di-commit ke git, tetapi disertakan ke root ZIP saat pengumpulan.
@@ -739,9 +743,13 @@ Setiap anggota wajib commit dari akun GitHub pribadi masing-masing agar histori 
 
 ### 13.3 CODEOWNERS dan aturan review
 
-- `backend/prisma/`, `backend/src/services/transfer*`, `backend/src/controllers/me/transfers*` -> `@fzrilsh` (P1)
-- `backend/tests/`, `docker-compose.yml`, `.env.example`, `scripts/` -> `@kevinvalentinoyi` (P3) dan `@fzrilsh`
-- `frontend/`, `docs/` -> `@sponjb0b` (P5), ditambah P4 (Nathan) dan P2 (Ufai) setelah username GitHub mereka dikonfirmasi
+- `*` -> `@fzrilsh` (default fallback)
+- `/backend/` -> `@Ufaii01` (P2) dan `@fzrilsh` (P1)
+- `/backend/prisma/`, `/backend/src/services/transfer*`, `/backend/src/controllers/me/transfers*` -> `@fzrilsh` (P1)
+- `/backend/tests/`, `/docker-compose.yml`, `/.env.example`, `/scripts/` -> `@kevinvalentinoyi` (P3) dan `@fzrilsh`
+- `/.github/` -> `@fzrilsh` dan `@kevinvalentinoyi`
+- `/frontend/` -> `@thanthun` (P4) dan `@sponjb0b` (P5)
+- `/docs/` -> `@sponjb0b` (P5) dan `@fzrilsh` (P1)
 - Batas waktu review PR maksimal 24 jam (task pada jalur kritis diprioritaskan).
 - Komentar review memakai awalan `blocker:`, `saran:`, atau `tanya:`.
 
@@ -759,9 +767,9 @@ Seluruh task dikelola di [Binus Wallet: Rencana Kerja](https://github.com/users/
 | Kode | Nama | GitHub | Peran | Tanggung jawab utama | Backup |
 |---|---|---|---|---|---|
 | P1 | Fazril | `@fzrilsh` | Tech Lead dan Backend Core | Finalisasi ERD dan daftar endpoint; setup repo GitHub dan aturan kolaborasi; tabel, constraint, dan migration database; `TransferService` (idempotency key, kunci dompet, potong saldo bersyarat, rollback); test kasus khusus bareng P3; review semua PR kasus khusus; bagian kasus khusus dan alasan tech stack di PDF; narasi kasus khusus di video. | P2 (Ufai) |
-| P2 | Ufai | *TBD* | Backend | Skeleton backend (Express TS dan Prisma); login, JWT, role (`USER`/`ADMIN`), format error ProblemDetails; top up, saldo, cari penerima, riwayat, endpoint admin; Swagger; review daftar endpoint bareng Fazril. | P1 (Fazril) |
+| P2 | Ufai | `@Ufaii01` | Backend | Skeleton backend (Express TS dan Prisma); login, JWT, role (`USER`/`ADMIN`), format error ProblemDetails; top up, saldo, cari penerima, riwayat, endpoint admin; Swagger; review daftar endpoint bareng Fazril. | P1 (Fazril) |
 | P3 | Kevin | `@kevinvalentinoyi` | QA dan DevOps | Docker (database dulu, lalu full stack Nginx, FE, BE, dan PG), `.env.example`, `.gitignore`; CI (build dan test otomatis tiap PR); seed data (admin, dua user, kantin, contoh transaksi); infrastruktur test (Testcontainers) serta test login, role, validasi, dan riwayat; test kasus khusus bareng P1; README final, uji ZIP di folder bersih, bukti test di video. | P2 (Ufai) |
-| P4 | Nathan | *TBD* | Frontend Lead | Skeleton frontend (React TS Vite); login, menu sesuai role, tampilan error dari backend; halaman pengguna (dashboard dan kirim saldo); sambungkan frontend ke backend (bareng Ufai); approve daftar endpoint dari sisi frontend; video demo. | P5 (Theo) |
+| P4 | Nathan | `@thanthun` | Frontend Lead | Skeleton frontend (React TS Vite); login, menu sesuai role, tampilan error dari backend; halaman pengguna (dashboard dan kirim saldo); sambungkan frontend ke backend (bareng Ufai); approve daftar endpoint dari sisi frontend; video demo. | P5 (Theo) |
 | P5 | Theo | `@sponjb0b` | Frontend dan Dokumentasi | Halaman riwayat dan semua halaman admin (daftar pengguna, top up, semua transaksi); diagram arsitektur dan flow diagram (disepakati bersama Kevin); menyusun dokumen arsitektur PDF; menjaga GitHub Projects rencana kerja tetap terbaru dan export PDF di akhir; approve daftar endpoint dari sisi frontend. | P4 (Nathan) |
 
 ---
@@ -805,7 +813,7 @@ Dikerjakan hanya setelah fitur wajib, integration test kasus khusus, Docker full
 2. CI GitHub Actions dengan Testcontainers PostgreSQL (target wajib pada `OPS-01`)
 3. Rate limiting (`express-rate-limit`) per user atau IP pada login, transfer, dan top up -> `429` ProblemDetails (`BON-01`)
 4. Cache Redis untuk respons idempotency dengan pola cache-aside dan fallback aman ke PostgreSQL (`BON-01`)
-5. Deploy publik (opsional paling akhir)
+5. Deploy publik (opsional paling akhir; Supabase boleh dipakai khusus untuk PostgreSQL cloud saat deploy, dengan kredensial hanya di server hosting dan tidak pernah masuk repo atau ZIP)
 
 ---
 
