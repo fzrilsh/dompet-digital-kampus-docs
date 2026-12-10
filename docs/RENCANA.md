@@ -1,12 +1,12 @@
 # Rencana End-to-End Project ITDEV Binus University
-## Tema B: Binus Wallet (skenario klik dua kali)
+## Tema B: Dompet Digital Kampus (skenario klik dua kali)
 
 | | |
 |---|---|
 | **Status dokumen** | v2.0 (10 Desember 2026), stack, ERD, aturan repo, dan jadwal sprint sudah dikunci |
 | **Tim (5 orang)** | Fazril (P1 / `@fzrilsh`), Ufai (P2 / `@Ufaii01`), Kevin (P3 / `@kevinvalentinoyi`), Nathan (P4 / `@thanthun`), Theo (P5 / `@sponjb0b`). Lihat [Bagian 14](#14-pembagian-peran) |
-| **Nama aplikasi** | Binus Wallet (repo `binus-wallet`, database `binus_wallet`) |
-| **Repository publik** | https://github.com/fzrilsh/binus-wallet |
+| **Nama aplikasi** | Dompet Digital Kampus (repo `dompet-digital-kampus`, database `dompet_digital_kampus`) |
+| **Repository publik** | https://github.com/fzrilsh/dompet-digital-kampus |
 | **Board Rencana Kerja (Public)** | https://github.com/users/fzrilsh/projects/8 |
 | **Target selesai tim** | Senin, 14 Desember 2026 (15-16 Des fokus ujian lab) |
 | **Deadline resmi ITDEV** | Kamis, 17 Desember 2026 (15-17 Des dipakai sebagai cadangan waktu) |
@@ -14,7 +14,7 @@
 > **Catatan Pembaruan v2.0 (10 Desember 2026)**
 > - Tech stack final memakai Express 5, TypeScript, dan Prisma 7.x (dikunci) di backend (Node 24 LTS), PostgreSQL 17 di Docker Compose, React, TypeScript, dan Vite di frontend, serta Vitest, Supertest, dan Testcontainers (`@testcontainers/postgresql`) untuk pengujian.
 > - Perbaikan hasil evaluasi: ERD memakai tipe data asli PostgreSQL; tabel `transactions` menyimpan `sender_balance_after` dan `receiver_balance_after` agar replay idempotency selalu konsisten; `LOWER(username)` unik dan constraint `CHECK` ditulis lewat raw SQL di Prisma migration; nilai `BigInt` dikonversi dengan `Number(...)` sebelum dikirim sebagai JSON; error `P2002`/`23505` serta retry deadlock (`P2034` / PG `40P01`) ditangani di luar `$transaction`.
-> - Struktur folder lokal memakai dua repo terpisah: `/Volumes/StorageTeamGroup/Projects/binus-wallet` terhubung ke `https://github.com/fzrilsh/binus-wallet-docs` (publik baca, hak tulis hanya untuk `@fzrilsh` dan `@kevinvalentinoyi`), dan subfolder `project/` yang terhubung ke repo kode utama `https://github.com/fzrilsh/binus-wallet`. Pelacakan tugas dipindah penuh ke GitHub Milestones dan GitHub Projects.
+> - Struktur folder lokal memakai dua repo terpisah: `/Volumes/StorageTeamGroup/Projects/dompet-digital-kampus` terhubung ke `https://github.com/fzrilsh/dompet-digital-kampus-docs` (publik baca, hak tulis hanya untuk `@fzrilsh` dan `@kevinvalentinoyi`), dan subfolder `project/` yang terhubung ke repo kode utama `https://github.com/fzrilsh/dompet-digital-kampus`. Pelacakan tugas dipindah penuh ke GitHub Milestones dan GitHub Projects.
 
 ---
 
@@ -50,7 +50,7 @@
 
 ## 0. Cara pakai dokumen ini
 
-- Dokumen ini menjadi acuan rencana tim dan tersinkron ke repo dokumen `https://github.com/fzrilsh/binus-wallet-docs` (`docs/RENCANA.md` di folder root, dapat dibaca siapa pun dan diedit oleh `@fzrilsh` serta `@kevinvalentinoyi`, tidak masuk ke repo kode `project/`).
+- Dokumen ini menjadi acuan rencana tim dan tersinkron ke repo dokumen `https://github.com/fzrilsh/dompet-digital-kampus-docs` (`docs/RENCANA.md` di folder root, dapat dibaca siapa pun dan diedit oleh `@fzrilsh` serta `@kevinvalentinoyi`, tidak masuk ke repo kode `project/`).
 - Pelacakan seluruh task, PIC, tanggal rencana, realisasi waktu, dan milestone dikelola di GitHub Issues, Milestones, dan [GitHub Projects Board](https://github.com/users/fzrilsh/projects/8) agar dapat dibuka langsung oleh tim maupun penilai tanpa file spreadsheet terpisah.
 - Penjelasan istilah teknis ada di [Glosarium](#244-glosarium).
 
@@ -60,7 +60,7 @@
 
 ### 1.1 Tujuan
 
-Tim membangun aplikasi web **Binus Wallet** (dompet digital kampus):
+Tim membangun aplikasi web **Dompet Digital Kampus**:
 - **Admin** mengisi saldo (top up) pengguna dan melihat semua transaksi.
 - **Pengguna** mengirim saldo ke pengguna lain (misalnya membayar ke akun kantin), serta melihat saldo dan riwayat transaksinya.
 
@@ -104,9 +104,9 @@ Di luar scope (dicatat di dokumen sebagai keterbatasan):
 | # | Topik | Keputusan | Status |
 |---|---|---|---|
 | K1 | Deadline dan target tim | Deadline resmi ITDEV 17 Des 2026; target internal tim selesai 14 Des 2026 (ujian lab 15-16 Des). | Terkunci |
-| K2 | Nama proyek dan repo | Binus Wallet, repo `fzrilsh/binus-wallet` (Public), DB `binus_wallet`. | Terkunci |
+| K2 | Nama proyek dan repo | Dompet Digital Kampus, repo `fzrilsh/dompet-digital-kampus` (Public), DB `dompet_digital_kampus`. | Terkunci |
 | K3 | Tech stack | Backend Express, TypeScript, dan Prisma; DB PostgreSQL 17 (Docker Compose, bukan Supabase); Frontend React, TypeScript, dan Vite; validasi Zod; testing Vitest, Supertest, dan Testcontainers. | Terkunci |
-| K4 | Arsitektur repo | Monorepo sederhana (`backend/`, `frontend/`, `docs/`, `scripts/` di `project/`). Folder root lokal terhubung ke `fzrilsh/binus-wallet-docs` khusus dokumen tim. | Terkunci |
+| K4 | Arsitektur repo | Monorepo sederhana (`backend/`, `frontend/`, `docs/`, `scripts/` di `project/`). Folder root lokal terhubung ke `fzrilsh/dompet-digital-kampus-docs` khusus dokumen tim. | Terkunci |
 | K5 | Batas nominal | Transfer Rp1 sampai Rp5.000.000; top up Rp1.000 sampai Rp10.000.000 (integer rupiah). | Terkunci |
 | K6 | Penerima transfer | Pencarian/autocomplete dari daftar user aktif role `USER` (kecuali diri sendiri) lewat `E4`. | Terkunci |
 | K7 | Dompet admin | Admin tidak memiliki wallet dan tidak bisa transfer; admin hanya top up dan memantau transaksi. | Terkunci |
@@ -604,18 +604,18 @@ Test bercetak tebal adalah bukti utama kasus khusus. Hasil eksekusi `npm test` (
 ### 12.1 Struktur 2-Repo Lokal
 
 ```text
-/Volumes/StorageTeamGroup/Projects/binus-wallet/   <- Repo Dokumen (fzrilsh/binus-wallet-docs)
+/Volumes/StorageTeamGroup/Projects/dompet-digital-kampus/   <- Repo Dokumen (fzrilsh/dompet-digital-kampus-docs)
 ├─ .gitignore                                      <- Mengabaikan project/ sepenuhnya
 ├─ README.md                                       <- Ringkasan & tautan ke repo kode + board
 ├─ docs/
 │  └─ RENCANA.md                                   <- Dokumen perencanaan tim ini (v2.0)
-└─ project/                                        <- Repo Kode Utama (fzrilsh/binus-wallet)
+└─ project/                                        <- Repo Kode Utama (fzrilsh/dompet-digital-kampus)
 ```
 
-### 12.2 Struktur Monorepo di dalam `project/` (`fzrilsh/binus-wallet`)
+### 12.2 Struktur Monorepo di dalam `project/` (`fzrilsh/dompet-digital-kampus`)
 
 ```text
-binus-wallet/ (project/)
+dompet-digital-kampus/ (project/)
 ├─ backend/
 │  ├─ prisma/
 │  │  ├─ schema.prisma
@@ -688,8 +688,8 @@ binus-wallet/ (project/)
 # PostgreSQL (Docker)
 POSTGRES_USER=wallet
 POSTGRES_PASSWORD=ganti_saya
-POSTGRES_DB=binus_wallet
-DATABASE_URL=postgresql://wallet:ganti_saya@db:5432/binus_wallet?schema=public
+POSTGRES_DB=dompet_digital_kampus
+DATABASE_URL=postgresql://wallet:ganti_saya@db:5432/dompet_digital_kampus?schema=public
 
 # Express & JWT
 NODE_ENV=development
@@ -756,7 +756,7 @@ Setiap anggota wajib commit dari akun GitHub pribadi masing-masing agar histori 
 
 ### 13.4 GitHub Projects Board (pengganti spreadsheet)
 
-Seluruh task dikelola di [Binus Wallet: Rencana Kerja](https://github.com/users/fzrilsh/projects/8) (publik) dengan kolom status `Todo`, `In Progress`, dan `Done`, serta custom fields:
+Seluruh task dikelola di [Dompet Digital Kampus: Rencana Kerja](https://github.com/users/fzrilsh/projects/8) (publik) dengan kolom status `Todo`, `In Progress`, dan `Done`, serta custom fields:
 - `Task ID`, `Area`, `PIC`, `Rencana Mulai`, `Rencana Selesai`, `Realisasi Mulai`, `Realisasi Selesai`, `Estimasi (jam)`, `Realisasi (jam)`.
 
 ---
@@ -778,7 +778,7 @@ Seluruh task dikelola di [Binus Wallet: Rencana Kerja](https://github.com/users/
 ## 15. Backlog, Milestones, dan GitHub Projects
 
 Daftar tugas tidak lagi diduplikasi sebagai tabel statis di dokumen ini. Seluruh task (**S-01..S-06**, **D-01..D-06**, **DB-01..DB-02**, **BE-01..BE-05**, **FE-01..FE-03**, **INT-01**, **TEST-01..TEST-03**, **OPS-01**, **DOC-01..DOC-03**, **DEL-01**, **BON-01**) sudah tercatat sebagai GitHub Issues di bawah Milestones **M0** sampai **M6** dan dipantau langsung di:
-- **Issues dan Milestones:** https://github.com/fzrilsh/binus-wallet/milestones
+- **Issues dan Milestones:** https://github.com/fzrilsh/dompet-digital-kampus/milestones
 - **Projects Board (Table, Board, Roadmap):** https://github.com/users/fzrilsh/projects/8
 
 ---
@@ -850,7 +850,7 @@ Disusun oleh P5 (Theo) bersama P1 (Fazril) menjadi `docs/ARSITEKTUR.pdf` dengan 
 ## 20. Skrip video demo
 
 Target durasi 5-10 menit (ideal sekitar 8 menit):
-- `0:00-0:40` Pembuka: tim, Binus Wallet, dan masalah Tema B (P4)
+- `0:00-0:40` Pembuka: tim, Dompet Digital Kampus, dan masalah Tema B (P4)
 - `0:40-1:30` Arsitektur dan alasan stack: Express TS, Prisma, PostgreSQL Docker, dan React TS (P1)
 - `1:30-2:30` Login 2 role dan proteksi akses: `USER` membuka `/admin` ditolak 403 (P4)
 - `2:30-3:30` Alur Admin: Daftar User, Top Up `andi`, Semua Transaksi dan filter (P4)
@@ -865,15 +865,15 @@ Target durasi 5-10 menit (ideal sekitar 8 menit):
 ## 21. Checklist pengumpulan dan prosedur ZIP
 
 ```bash
-cd /Volumes/StorageTeamGroup/Projects/binus-wallet/project
+cd /Volumes/StorageTeamGroup/Projects/dompet-digital-kampus/project
 git checkout main && git pull
 git status   # wajib clean
 
 # 1. Buat ZIP persis dari commit terakhir
-git archive --format=zip --output=../binus-wallet.zip HEAD
+git archive --format=zip --output=../dompet-digital-kampus.zip HEAD
 
 # 2. Masukkan file .env ke root ZIP (sejajar docker-compose.yml)
-zip -u ../binus-wallet.zip .env
+zip -u ../dompet-digital-kampus.zip .env
 ```
 
 P4 (Nathan, yang tidak menulis konfigurasi Docker) menguji ZIP di folder atau laptop bersih: ekstrak ZIP, ikuti `README.md` apa adanya, jalankan `docker compose up --build`, uji alur wajib, lalu jalankan integration test. Seluruh tautan (repo, Projects board, video) dicek lewat browser incognito.
@@ -904,7 +904,7 @@ P4 (Nathan, yang tidak menulis konfigurasi Docker) menguji ZIP di folder atau la
 
 ### 24.1 Template dan otomasi GitHub
 
-Repository `fzrilsh/binus-wallet` sudah dilengkapi:
+Repository `fzrilsh/dompet-digital-kampus` sudah dilengkapi:
 - `.github/ISSUE_TEMPLATE/task.yml` dan `bug.yml` (YAML Issue Forms)
 - `.github/PULL_REQUEST_TEMPLATE.md` (checklist DoD dan `special-case`)
 - `.github/CODEOWNERS`
