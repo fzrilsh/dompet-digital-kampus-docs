@@ -1,0 +1,10 @@
+# Ignore the public GitHub monorepo nested inside this planning workspace
+project/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
