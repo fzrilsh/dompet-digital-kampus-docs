@@ -1,0 +1,144 @@
+{
+  "project": {
+    "title": "Dompet Digital Kampus",
+    "subtitle": "Tema B: Klik Dua Kali",
+    "program": "Seleksi IT Architecture & Technology (IT AT) - IT Division BINUS University",
+    "repoUrl": "https://github.com/fzrilsh/dompet-digital-kampus",
+    "boardUrl": "https://github.com/users/fzrilsh/projects/8"
+  },
+  "team": [
+    {
+      "id": "fazril",
+      "shortName": "Fazril",
+      "fullName": "[ISI NAMA LENGKAP FAZRIL]",
+      "nim": "[ISI NIM FAZRIL]",
+      "role": "Tech Lead & Backend Core Engineer",
+      "github": "@fzrilsh",
+      "focus": "Arsitektur, desain data, migration PostgreSQL, TransferService (kasus khusus), integration test kasus khusus"
+    },
+    {
+      "id": "ufai",
+      "shortName": "Ufai",
+      "fullName": "[ISI NAMA LENGKAP UFAI]",
+      "nim": "[ISI NIM UFAI]",
+      "role": "Backend Engineer",
+      "github": "@Ufaii01",
+      "focus": "Skeleton Express + Prisma, login JWT, role middleware, top up, saldo, riwayat, Swagger OpenAPI"
+    },
+    {
+      "id": "kevin",
+      "shortName": "Kevin",
+      "fullName": "[ISI NAMA LENGKAP KEVIN]",
+      "nim": "[ISI NIM KEVIN]",
+      "role": "QA & DevOps Engineer",
+      "github": "@kevinvalentinoyi",
+      "focus": "Docker Compose, GitHub Actions CI, seed data, Testcontainers integration test, uji ZIP bersih"
+    },
+    {
+      "id": "nathan",
+      "shortName": "Nathan",
+      "fullName": "[ISI NAMA LENGKAP NATHAN]",
+      "nim": "[ISI NIM NATHAN]",
+      "role": "Frontend Lead",
+      "github": "@thanthun",
+      "focus": "Skeleton React TS Vite, login, proteksi menu sesuai role, dashboard pengguna, kirim saldo, tampilan error backend"
+    },
+    {
+      "id": "theo",
+      "shortName": "Theo",
+      "fullName": "[ISI NAMA LENGKAP THEO]",
+      "nim": "[ISI NIM THEO]",
+      "role": "Frontend & Documentation Engineer",
+      "github": "@sponjb0b",
+      "focus": "Halaman riwayat dan seluruh halaman admin, diagram arsitektur, flow diagram, dokumen arsitektur PDF, rencana kerja"
+    }
+  ],
+  "demoAccounts": [
+    {
+      "username": "admin",
+      "fullName": "Admin Kampus",
+      "role": "ADMIN",
+      "wallet": false,
+      "note": "Mengelola pengguna, mengisi top up saldo, memantau seluruh transaksi"
+    },
+    {
+      "username": "andi",
+      "fullName": "Andi Pratama",
+      "role": "USER",
+      "wallet": true,
+      "note": "Mahasiswa pembayar di demo transfer dan kasus khusus klik dua kali"
+    },
+    {
+      "username": "budi",
+      "fullName": "Budi Santoso",
+      "role": "USER",
+      "wallet": true,
+      "note": "Pengguna biasa kedua untuk variasi riwayat dan uji anti-deadlock"
+    },
+    {
+      "username": "kantin",
+      "fullName": "Kantin Kampus",
+      "role": "USER",
+      "wallet": true,
+      "note": "Akun penerima pembayaran mahasiswa di kantin kampus"
+    }
+  ],
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "targetDurationSeconds": 480,
+    "theme": "clean-light-fintech",
+    "voiceover": {
+      "provider": "edge-tts",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "-4%",
+      "subtitleEnabled": true
+    },
+    "audio": {
+      "bgmMode": "auto-royalty-free-or-synth",
+      "bgmTargetLufs": -16,
+      "bgmVolumeDefault": 0.28,
+      "bgmVolumeDucked": 0.12,
+      "sfxVolume": 0.55
+    }
+  },
+  "slots": {
+    "SLOT_DEMO_01": {
+      "scene": "scene-03",
+      "mode": "mockup",
+      "recordingPath": "assets/recordings/slot-01-rbac.mp4",
+      "description": "Login dua role (admin dan andi), menu menyesuaikan role, serta USER ditolak 403 saat mengakses halaman dan endpoint admin"
+    },
+    "SLOT_DEMO_02": {
+      "scene": "scene-04",
+      "mode": "mockup",
+      "recordingPath": "assets/recordings/slot-02-admin-flow.mp4",
+      "description": "Alur Admin: Daftar Pengguna dan Saldo, Top Up saldo andi, dan Semua Transaksi dengan filter"
+    },
+    "SLOT_DEMO_03": {
+      "scene": "scene-05",
+      "mode": "mockup",
+      "recordingPath": "assets/recordings/slot-03-user-flow.mp4",
+      "description": "Alur User: Dashboard saldo andi, cari penerima kantin, kirim saldo, cek riwayat, dan pesan error 422 saat saldo kurang"
+    },
+    "SLOT_DEMO_04": {
+      "scene": "scene-06",
+      "mode": "mockup",
+      "recordingPath": "assets/recordings/slot-04-double-pay-terminal.mp4",
+      "description": "Terminal menjalankan scripts/double-pay.sh: request pertama 201 Created, request kembar 200 OK + Idempotent-Replayed: true, saldo terpotong sekali"
+    },
+    "SLOT_DEMO_05": {
+      "scene": "scene-07",
+      "mode": "mockup",
+      "recordingPath": "assets/recordings/slot-05-rollback-terminal.mp4",
+      "description": "Simulasi gagal di tengah lewat header X-Simulate-Failure: after-debit -> 500 Internal Error, PostgreSQL rollback, saldo andi dan kantin tetap utuh"
+    },
+    "SLOT_DEMO_06": {
+      "scene": "scene-08",
+      "mode": "mockup",
+      "recordingPath": "assets/recordings/slot-06-vitest-ci.mp4",
+      "description": "Terminal menjalankan npm test (Vitest + Supertest + Testcontainers PostgreSQL 17) seluruh test T-01..T-17 hijau beserta highlight GitHub Actions CI"
+    }
+  }
+}

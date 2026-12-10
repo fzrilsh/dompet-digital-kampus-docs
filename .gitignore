@@ -1,5 +1,6 @@
-# Ignore the public GitHub monorepo nested inside this planning workspace
-project/
+# Ignore the public GitHub monorepo and local HyperFrames video workspace at repo root
+/project/
+/video-demo/
 
 # OS & editor files
 .DS_Store
