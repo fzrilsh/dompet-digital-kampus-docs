@@ -5,6 +5,7 @@ Repository ini menyimpan dokumen perencanaan internal tim untuk proyek **Dompet 
 ## Tautan
 
 - [Rencana End-to-End (RENCANA.md)](docs/RENCANA.md)
+- [Catatan Bahan ARSITEKTUR.pdf (CATATAN_ARSITEKTUR_PDF.md)](docs/CATATAN_ARSITEKTUR_PDF.md)
 - [Repository Kode Utama (`fzrilsh/dompet-digital-kampus`)](https://github.com/fzrilsh/dompet-digital-kampus)
 - [Board Rencana Kerja (GitHub Projects)](https://github.com/users/fzrilsh/projects/8)
 
