@@ -112,7 +112,7 @@ Di luar scope (dicatat di dokumen sebagai keterbatasan):
 | K7 | Dompet admin | Admin tidak memiliki wallet dan tidak bisa transfer; admin hanya top up dan memantau transaksi. | Terkunci |
 | K8 | Bahasa UI dan repo | UI dan dokumen arsitektur berbahasa Indonesia; kode, kode error API, branch, dan pesan commit berbahasa Inggris. | Terkunci |
 | Q1 | Username GitHub seluruh anggota | Seluruh 5 anggota sudah terkonfirmasi (`@fzrilsh`, `@Ufaii01`, `@kevinvalentinoyi`, `@thanthun`, `@sponjb0b`) dan di-invite ke repo. | Terkunci |
-| Q2 | UI library frontend | Tailwind CSS, shadcn/ui, atau Mantine, diputuskan oleh Nathan (P4) dan Theo (P5) saat `S-04`. | Terbuka |
+| Q2 | UI library frontend | Tailwind CSS v4 (plugin @tailwindcss/vite), disepakati Nathan (P4) dan Theo (P5) saat S-04. | Terkunci |
 | Q3 | Target fitur bonus | Docker Compose penuh dan CI test menjadi target wajib; rate limiting, cache Redis untuk idempotency, dan deploy cloud opsional jika M0-M5 selesai tepat waktu. | Terkunci |
 | Q4 | Format pengumpulan dan NIM | Nama dan NIM lengkap lima anggota dicantumkan di `README.md` dan dokumen arsitektur PDF; satu pengumpulan per kelompok. | Terkunci |
 
@@ -163,7 +163,7 @@ Di luar scope (dicatat di dokumen sebagai keterbatasan):
 | ORM dan Migration | Prisma ORM (dikunci versi 7.x) | 7.x | Menyediakan `schema.prisma` deklaratif dan file SQL migration yang dapat ditambah raw `CHECK` constraint maupun functional unique index PostgreSQL, serta mendukung `$transaction` dan raw query (`$queryRaw`/`$executeRaw`). Versi dikunci di 7.x agar tidak terkena perubahan API pada Prisma 8 RC. |
 | Validasi | Zod | 3.x / 4.x | Memvalidasi bentuk request sekaligus menurunkan tipe TypeScript, dan mudah dipetakan ke respons error ProblemDetails (RFC 9457). |
 | Database | PostgreSQL (Docker) | 17 | Transaksi keuangan butuh sifat ACID, constraint `CHECK (balance >= 0)`, unique constraint idempotency, dan row lock (`FOR UPDATE`). Container Docker lokal dipilih dibanding layanan cloud seperti Supabase agar penilai dapat menjalankan sistem dengan satu perintah tanpa internet atau kredensial eksternal. |
-| Frontend | React, TypeScript, Vite | React 18/19 | Terpisah dari backend, build statis cepat, dan TypeScript mencegah ketidakcocokan dengan kontrak API. |
+| Frontend | React, TypeScript, Vite, Tailwind CSS | React 18/19, Tailwind 4 | Terpisah dari backend, build statis cepat, dan TypeScript mencegah ketidakcocokan dengan kontrak API. Tailwind dipakai supaya gaya tampilan konsisten tanpa menulis CSS terpisah. |
 | Data fetching FE | TanStack Query dan Axios | terbaru | Mengelola status loading dan error, interceptor 401 terpusat, serta retry terkontrol dengan header `Idempotency-Key` yang sama. |
 | Auth | JWT (`jsonwebtoken`) dan `bcryptjs` | - | Backend bersifat stateless (tidak menyimpan sesi di memori), cocok untuk frontend SPA terpisah dan siap di-scale horizontal. |
 | Dokumentasi API | Swagger UI (`swagger-ui-express` dan OpenAPI 3.1) | - | Menyediakan dokumentasi interaktif di browser sekaligus file `docs/api/openapi.json` untuk sinkronisasi tipe ke frontend. |
